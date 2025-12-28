@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EVOC Test 22 – Practice Quiz</title>
+<style>
+    body {
+        background-color: #0b1c2d;
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #4da6ff;
+    }
+    .question {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #142f4a;
+        border-radius: 8px;
+    }
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #4da6ff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #3399ff;
+    }
+</style>
+</head>
+<body>
+
+<h1>EVOC – Test 22 Practice Quiz</h1>
+<form id="quiz"></form>
+<button onclick="gradeQuiz()">Submit Quiz</button>
+<p id="result"></p>
+
+<script>
+const questions = [
+{
+    q: "Taking control of the motor vehicle by inspection prior to operation and operating the vehicle while observing the presence and intentions of drivers to avoid collisions is called:",
+    a: "Defensive driving",
+    options: ["Defensive driving", "Aggressive driving", "Emergency response driving", "Reactive driving"]
+},
+{
+    q: "What are the three possible escape routes and which is the easiest to control?",
+    a: "Right, left, front – front is easiest to control",
+    options: [
+        "Right, left, rear – rear is easiest",
+        "Front, rear, right – rear is easiest",
+        "Right, left, front – front is easiest to control",
+        "Left, rear, front – left is easiest"
+    ]
+},
+{
+    q: "The minimum following distance in all police driving situations is:",
+    a: "Four seconds",
+    options: ["Two seconds", "Three seconds", "Four seconds", "Six seconds"]
+},
+{
+    q: "Following distances should be doubled for:",
+    a: "Wet roads, loose gravel, and dirt roads",
+    options: [
+        "Highway driving only",
+        "Night driving",
+        "Wet roads, loose gravel, and dirt roads",
+        "Emergency responses only"
+    ]
+},
+{
+    q: "What is the most common problem and accident type for emergency vehicle operators?",
+    a: "Intersections",
+    options: ["Rear-end collisions", "High-speed turns", "Intersections", "Parking lots"]
+},
+{
+    q: "What are the three components of the driver triangle?",
+    a: "The driver, the machine, and the environment",
+    options: [
+        "The officer, the road, the suspect",
+        "The driver, the machine, and the environment",
+        "The vehicle, speed, and weather",
+        "The driver, speed, and time"
+    ]
+},
+{
+    q: "The vast majority of crashes are caused by:",
+    a: "Driver error",
+    options: ["Mechanical failure", "Weather conditions", "Driver error", "Road design"]
+},
+{
+    q: "What does SIPDE stand for?",
+    a: "Scan, Identify, Predict, Decide, Execute",
+    options: [
+        "Search, Inspect, Protect, Drive, Execute",
+        "Scan, Identify, Predict, Decide, Execute",
+        "Stop, Inspect, Proceed, Decide, Execute",
+        "Scan, Investigate, Prevent, Decide, Evaluate"
+    ]
+},
+{
+    q: "Searching aggressively for potential hazards and not affixing your eyes on one object refers to:",
+    a: "Scan",
+    options: ["Predict", "Decide", "Scan", "Execute"]
+},
+{
+    q: "What are the four physical aspects of a driver?",
+    a: "Physical size, vision, hearing, and coordination",
+    options: [
+        "Strength, vision, reaction, experience",
+        "Physical size, vision, hearing, and coordination",
+        "Speed, alertness, vision, judgment",
+        "Balance, strength, hearing, reflex"
+    ]
+},
+{
+    q: "Braking distance is affected by:",
+    a: "Speed, weight, condition, and road surface",
+    options: [
+        "Speed only",
+        "Driver reaction time",
+        "Speed, weight, condition, and road surface",
+        "Weather only"
+    ]
+},
+{
+    q: "Weight transfer customarily refers to:",
+    a: "The change in load borne by different wheels during acceleration",
+    options: [
+        "Vehicle weight limits",
+        "Cargo placement",
+        "The change in load borne by different wheels during acceleration",
+        "Brake pad pressure"
+    ]
+},
+{
+    q: "Sirencide is best described as:",
+    a: "An emotional reaction causing loss of reason and prudence during emergency driving",
+    options: [
+        "A mechanical siren failure",
+        "An emotional reaction causing loss of reason and prudence during emergency driving",
+        "Improper use of lights",
+        "High-speed cornering error"
+    ]
+}
+];
+
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+const quizForm = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    const shuffledOptions = shuffle([...item.options]);
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = `<p><strong>${index + 1}. ${item.q}</strong></p>` +
+        shuffledOptions.map(opt =>
+            `<label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label><br>`
+        ).join("");
+    quizForm.appendChild(div);
+});
+
+function gradeQuiz() {
+    let score = 0;
+    questions.forEach((item, index) => {
+        const answer = document.querySelector(`input[name="q${index}"]:checked`);
+        if (answer && answer.value === item.a) score++;
+    });
+    document.getElementById("result").innerText =
+        `You scored ${score} out of ${questions.length}`;
+}
+</script>
+
+</body>
+</html>
